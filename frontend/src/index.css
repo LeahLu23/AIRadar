@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 深色科技感主题 */
+body {
+  background-color: #0f0f23;
+  color: #e2e8f0;
+}
+
+.card-bg {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.nav-bg {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+}
+
+.sidebar-bg {
+  background: linear-gradient(135deg, #16213e 0%, #0f0f23 100%);
+}
+
+.trend-bg {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}

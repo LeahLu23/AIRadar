@@ -1,0 +1,4 @@
+Testing /api/insights endpoint...
+Status Code: 502
+Response Headers: {'Connection': 'close', 'Content-Length': '0'}
+Response Body:
