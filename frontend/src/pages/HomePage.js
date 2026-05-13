@@ -16,24 +16,24 @@ function HomePage({ searchTerm }) {
   const [compareSelection, setCompareSelection] = useState([]);
 
   useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${API_BASE_URL}/api/products?per_page=100`);
+        setProducts(response.data.products || []);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchProducts();
   }, []);
 
   useEffect(() => {
     filterProducts();
   }, [products, selectedCategory, searchTerm]);
-
-  const fetchProducts = async () => {
-    try {
-      setLoading(true);
-      const response = await axios.get(`${API_BASE_URL}/api/products?per_page=100`);
-      setProducts(response.data.products || []);
-    } catch (error) {
-      console.error('Error fetching products:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const filterProducts = () => {
     let filtered = products;
